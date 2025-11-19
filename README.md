@@ -1,0 +1,110 @@
+# mapify
+README
+
+
+## Overview
+Mapify is a library for building a user interface that can be used to explore new places to travel to. It displays Peruvian city-level data. Data is visualised geospatially and the library uses machine learning to recommend similar locations to travel to. All visualisations are interactive and the visualisations are linked. This means that when you click on one visualisation, another visualisation reacts accordingly.
+
+## How to use
+You can run the code directly from Google Colab, or from another Python environment. The examples below show how to run the dashboards in Google Colab. **{idk if this is very different when you work local}**
+
+### 1. First, you need to place the files in the correct directory. The correct file structure is:
+
+```
+mapify/
+├── models/
+│   ├── knn.joblib
+│   ├── recursos.parquet
+│   └── tfidf.joblib
+├── ALL_REGIONS_2024_daily_temperature.csv
+├── acceso_capital_departamento_transportes_SI_NO.csv
+├── denuncias_2024_por_mes_wide.csv
+└── our_library_mvp-6.1.0-py3-none-any.whl
+```
+
+It is important that the machine-learning model files are placed inside the _models_ folder.
+
+### 2. Basic code
+
+```
+!python3 -m pip install --force-reinstall our_library_mvp-6.1.0-py3-none-any.whl
+!pip install --upgrade "scikit-learn==1.7.2"
+```
+
+```
+from our_library import (
+    enable_colab_bridge,
+    start_server,
+    show_turismo_dashboard_from_model,
+    show_transport_access,
+    show_crime_monthly_dashboard,
+    show_temperature_sunflower,
+)
+
+enable_colab_bridge()
+start_server()
+```
+
+### 3. Change
+#### Dashboard
+```
+show_turismo_dashboard_from_model(
+    model_dir="/content/models",
+    modo="code",
+    valor="11996",   # most important
+    topk=10,         # number of recommendations
+    alpha=0.8,
+    geo_km=40,       # radius in kilometers
+    rg_mode="bonus",
+)
+```
+The parameters to adjust are:
+* valor — the ID of the location of interest (from `recursos.parquet`)
+* topk — number of recommended similar locations
+* geo_km — radius in kilometers around the initial point of interest
+
+_Graph_  
+This map can be used to explore similarities between the selected location and other destinations. A machine-learning model is used to generate the recommendations. These recommendations are based on geographic distance and attribute similarity.  
+
+_Ranking_  
+This visualisation shows the ranking of the recommended locations. The highest-ranked one is the most similar to the initial point of interest.
+
+_Geographical map_  
+This visualisation displays the similar locations on a map. When selecting points on the map, those points will also be highlighted in the ranking and the other graphs.
+
+_Selection_  
+Locations selected in any visualisation will appear in the _Selection_ view. This part of the dashboard contains links to more information about these locations.
+
+#### Complementary information
+```
+show_transport_access(
+    csv_path="/content/acceso_capital_departamento_transportes_SI_NO.csv",
+    highlight_region="Cusco",
+)
+```
+
+This graph visualises how different locations can be accessed, using Lima as the starting point. A dot indicates that a particular transport mode is suitable for that location. Clicking a dot reveals more detailed information.
+
+```
+show_crime_monthly_dashboard(
+    csv_path="/content/denuncias_2024_por_mes_wide.csv",
+    region="PUNO",
+)
+```
+
+This graph shows the number of police reports per month for the selected department. The connected points show the trend over time.
+
+```
+show_temperature_sunflower(
+    csv_path="/content/ALL_REGIONS_2024_daily_temperature.csv",
+    region="Puno",
+    date_col="time",
+    region_col="REGION",
+    tmax_col="temperature_2m_max (°C)",
+    tmin_col="temperature_2m_min (°C)",
+)
+```
+
+A sunflower visualisation displays seasonal temperature data of the past year. This helps travellers choose the optimal month to visit their destination.  
+Users can click through cities, find similar locations, and explore yearly patterns in crime data and weather.
+
