@@ -65,9 +65,11 @@ The parameters to adjust are:
 
 _Graph_  
 This map can be used to explore similarities between the selected location and other destinations. A machine-learning model is used to generate the recommendations. These recommendations are based on geographic distance and attribute similarity.  
+The user can interact with this visualisation, by clicking on one of them the other visualisations in the dashboard will light up accordingly. The strength of the relation is represented by the line tickness. 
 
 _Ranking_  
-This visualisation shows the ranking of the recommended locations. The highest-ranked one is the most similar to the initial point of interest.
+This visualisation shows the ranking of the recommended locations. The highest-ranked one is the most similar to the initial point of interest. It is based on the ML-scores.  
+The first listed, is the most similar city. 
 
 _Geographical map_  
 This visualisation displays the similar locations on a map. When selecting points on the map, those points will also be highlighted in the ranking and the other graphs.
@@ -83,7 +85,8 @@ show_transport_access(
 )
 ```
 
-This graph visualises how different locations can be accessed, using Lima as the starting point. A dot indicates that a particular transport mode is suitable for that location. Clicking a dot reveals more detailed information.
+This graph visualises how different locations can be accessed, using Lima as the starting point. A dot indicates that a particular transport mode is suitable for that location. Clicking a dot reveals more detailed information.  
+Starting point = Lima. Clicking on one of the nodes will give more textual info. 
 
 ```
 show_crime_monthly_dashboard(
@@ -92,7 +95,8 @@ show_crime_monthly_dashboard(
 )
 ```
 
-This graph shows the number of police reports per month for the selected department. The connected points show the trend over time.
+This graph shows the number of police reports per month for the selected department. The connected points show the trend over time.  
+The user can collect the regio of interest. 
 
 ```
 show_temperature_sunflower(
@@ -106,5 +110,11 @@ show_temperature_sunflower(
 ```
 
 A sunflower visualisation displays seasonal temperature data of the past year. This helps travellers choose the optimal month to visit their destination.  
-Users can click through cities, find similar locations, and explore yearly patterns in crime data and weather.
+Users can click through cities, find similar locations, and explore yearly patterns in crime data and weather.  
+Getting the daily data, is possible by clicking on one of the months. The user can decide what month it's best to travel.  
+
+### Closing remarks
+Mapify helps you discover new places with confidence. Try the dashboards, interact with the visualisations, and start finding destinations that match your travel style! Mapify allows for intuitive interaction to find a travel destination on multiple levels! It alows for clicking, hovering, selecting, filtering, and comparing (over time).  
+
+If you have feedback, ideas, or want to contribute, we’d love to hear from you!
 
