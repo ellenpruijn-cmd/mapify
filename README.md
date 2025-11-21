@@ -6,7 +6,7 @@ README
 Mapify is a library for building a user interface that can be used to explore new places to travel to. It displays Peruvian city-level data. Data is visualised geospatially and the library uses machine learning to recommend similar locations to travel to. All visualisations are interactive and the visualisations are linked. This means that when you click on one visualisation, another visualisation reacts accordingly.
 
 ## How to use
-You can run the code directly from Google Colab, or from another Python environment. The examples below show how to run the dashboards in Google Colab. **{idk if this is very different when you work local}**
+You can run the code directly from Google Colab, or from another Python environment. The examples below show how to run the dashboards in Google Colab. 
 
 ### 1. First, you need to place the files in the correct directory. The correct file structure is:
 
